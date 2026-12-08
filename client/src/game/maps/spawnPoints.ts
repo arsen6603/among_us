@@ -3,34 +3,48 @@ export interface SpawnPoint {
     y: number;
 }
 
-export const spawnPoints: SpawnPoint[] = [
-    {
-        x: 300,
-        y: 300,
+const spawnPoints: Record<string, SpawnPoint> = {
+    CENTER: {
+        x: 900,
+        y: 500,
     },
-    {
-        x: 400,
-        y: 300,
+
+    OXYGEN: {
+        x: 265,
+        y: 260,
     },
-    {
-        x: 500,
-        y: 300,
+
+    LABORATORY: {
+        x: 900,
+        y: 250,
     },
-    {
-        x: 600,
-        y: 300,
+
+    MEDICAL: {
+        x: 1535,
+        y: 260,
     },
-    {
-        x: 700,
-        y: 300,
+
+    GENERATOR: {
+        x: 265,
+        y: 860,
     },
-];
+
+    STORAGE: {
+        x: 900,
+        y: 870,
+    },
+
+    COMMUNICATIONS: {
+        x: 1535,
+        y: 860,
+    },
+};
 
 export function getSpawnPoint(
-    playerIndex: number,
+    name: string,
 ): SpawnPoint {
-    const safeIndex =
-        playerIndex % spawnPoints.length;
-
-    return spawnPoints[safeIndex];
+    return (
+        spawnPoints[name] ??
+        spawnPoints.CENTER
+    );
 }
